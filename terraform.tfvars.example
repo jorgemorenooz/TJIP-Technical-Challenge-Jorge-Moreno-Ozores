@@ -1,0 +1,20 @@
+﻿# ──────────────────────────────────────────────────────────────
+# terraform.tfvars  -  DO NOT commit this file to source control
+# Project: The 3-tier challenge
+# Author: jmoreno
+# ---------------------------------------------------------------------------
+
+project_name = "threetier"
+environment  = "dev"
+location     = "spaincentral"
+
+# AKS
+aks_node_count  = 2
+aks_node_vm_size = "Standard_B2s_v2"
+
+# App Service
+app_service_sku = "B1"
+
+# Database — use a strong password in practice!
+sql_admin_username = "sqladminuser"
+sql_admin_password = "Ch@ngeMe!2026"

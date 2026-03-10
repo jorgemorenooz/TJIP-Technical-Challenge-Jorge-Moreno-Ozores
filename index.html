@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TJIP Infrastructure Challenge</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:      #0d1117;
+      --paper:    #f5f2eb;
+      --accent:   #c8392b;
+      --muted:    #6b6458;
+      --rule:     #d4cfc6;
+      --mono:     'DM Mono', monospace;
+      --serif:    'DM Serif Display', serif;
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 14px;
+      line-height: 1.6;
+      letter-spacing: 0.01em;
+    }
+
+    /* ── Grid layout ── */
+    .page {
+      min-height: 100vh;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+    }
+
+    /* ── Header ── */
+    header {
+      border-bottom: 1px solid var(--rule);
+      padding: 2rem 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      opacity: 0;
+      animation: fadeDown 0.6s ease forwards;
+    }
+
+    header img {
+      height: 32px;
+      width: auto;
+    }
+
+    .header-tag {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border: 1px solid var(--rule);
+      padding: 0.35rem 0.8rem;
+    }
+
+    /* ── Main ── */
+    main {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    /* Left panel */
+    .panel-left {
+      padding: 5rem 3rem 5rem 3rem;
+      border-right: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2.5rem;
+      opacity: 0;
+      animation: fadeUp 0.7s ease 0.2s forwards;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.8rem, 4vw, 4.5rem);
+      line-height: 1.05;
+      font-weight: 400;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .description {
+      color: var(--muted);
+      font-size: 13px;
+      max-width: 38ch;
+      line-height: 1.75;
+    }
+
+    /* Author card */
+    .author-card {
+      border-top: 1px solid var(--rule);
+      padding-top: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .author-label {
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .author-name {
+      font-family: var(--serif);
+      font-size: 1.4rem;
+      font-weight: 400;
+    }
+
+    .author-meta {
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    /* Right panel */
+    .panel-right {
+      padding: 5rem 3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      opacity: 0;
+      animation: fadeUp 0.7s ease 0.35s forwards;
+    }
+
+    .panel-right h2 {
+      font-family: var(--serif);
+      font-size: 1rem;
+      font-weight: 400;
+      margin-bottom: 2rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    /* Architecture tiers */
+    .tier {
+      display: grid;
+      grid-template-columns: 2.5rem 1fr;
+      gap: 1rem;
+      padding: 1.5rem 0;
+      border-top: 1px solid var(--rule);
+      align-items: start;
+      position: relative;
+      transition: background 0.2s;
+    }
+
+    .tier:last-child {
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .tier-number {
+      font-family: var(--serif);
+      font-size: 2rem;
+      color: var(--rule);
+      line-height: 1;
+      font-style: italic;
+      transition: color 0.2s;
+    }
+
+    .tier:hover .tier-number {
+      color: var(--accent);
+    }
+
+    .tier-body {}
+
+    .tier-label {
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.2rem;
+    }
+
+    .tier-title {
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      font-weight: 400;
+      margin-bottom: 0.4rem;
+    }
+
+    .tier-desc {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .tier-tech {
+      display: inline-block;
+      margin-top: 0.6rem;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 0.2rem 0.5rem;
+      opacity: 0.7;
+    }
+
+    /* ── Footer ── */
+    footer {
+      padding: 1.5rem 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      opacity: 0;
+      animation: fadeUp 0.6s ease 0.5s forwards;
+    }
+
+    .footer-left {
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    .footer-right {
+      display: flex;
+      gap: 2rem;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .badge {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #2db44a;
+      animation: pulse 2s infinite;
+    }
+
+    /* ── Animations ── */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.3; }
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      header { padding: 1.5rem; }
+      main { grid-template-columns: 1fr; }
+      .panel-left { border-right: none; border-bottom: 1px solid var(--rule); padding: 3rem 1.5rem; }
+      .panel-right { padding: 3rem 1.5rem; }
+      footer { flex-direction: column; gap: 1rem; align-items: flex-start; padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <header>
+      <img src="https://tjip.com/hubfs/TJIP%20logo.svg" alt="TJIP" />
+      <span class="header-tag">Infrastructure Challenge 2026</span>
+    </header>
+
+    <main>
+      <div class="panel-left">
+        <span class="eyebrow">Azure 3-Tier Architecture</span>
+        <h1>Built for the<br /><em>cloud,</em><br />designed to last.</h1>
+        <p class="description">
+          A production-ready three-tier infrastructure on Microsoft Azure,
+          defined entirely as code using Terraform. Hub-and-spoke networking,
+          managed services, and private connectivity — from presentation to data.
+        </p>
+        <div class="author-card">
+          <span class="author-label">Submitted by</span>
+          <span class="author-name">Jorge Moreno Ozores</span>
+          <span class="author-meta">TJIP Infrastructure Challenge &nbsp;/&nbsp; March 2026</span>
+        </div>
+      </div>
+
+      <div class="panel-right">
+        <h2>Architecture overview</h2>
+
+        <div class="tier">
+          <span class="tier-number">I</span>
+          <div class="tier-body">
+            <div class="tier-label">Presentation Tier</div>
+            <div class="tier-title">App Service</div>
+            <div class="tier-desc">Linux web app with VNet integration routing outbound traffic through the spoke network. HTTPS enforced, NSG-protected.</div>
+            <span class="tier-tech">Azure App Service</span>
+          </div>
+        </div>
+
+        <div class="tier">
+          <span class="tier-number">II</span>
+          <div class="tier-body">
+            <div class="tier-label">Application Tier</div>
+            <div class="tier-title">Kubernetes Cluster</div>
+            <div class="tier-desc">AKS with Azure CNI, system-assigned managed identity, and pod IPs routable through the spoke VNet. Inbound locked to the web subnet only.</div>
+            <span class="tier-tech">Azure Kubernetes Service</span>
+          </div>
+        </div>
+
+        <div class="tier">
+          <span class="tier-number">III</span>
+          <div class="tier-body">
+            <div class="tier-label">Data Tier</div>
+            <div class="tier-title">SQL Database</div>
+            <div class="tier-desc">Azure SQL Server with a VNet rule allowing connections exclusively from the data subnet. Service endpoint enforced, local-redundant storage.</div>
+            <span class="tier-tech">Azure SQL</span>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <footer>
+      <span class="footer-left">Informaticalaan 5, 2628 ZD Delft &nbsp;/&nbsp; tjip.com</span>
+      <div class="footer-right">
+        <div class="badge">
+          <span class="dot"></span>
+          <span>Infrastructure live</span>
+        </div>
+        <span>Terraform / OpenTofu</span>
+        <span>North Europe</span>
+      </div>
+    </footer>
+
+  </div>
+</body>
+</html>
