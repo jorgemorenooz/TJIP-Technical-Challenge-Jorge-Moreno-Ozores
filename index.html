@@ -1,356 +1,520 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TJIP Infrastructure Challenge</title>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Jorge Moreno Ozores — CV</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    :root {
-      --ink:      #0d1117;
-      --paper:    #f5f2eb;
-      --accent:   #c8392b;
-      --muted:    #6b6458;
-      --rule:     #d4cfc6;
-      --mono:     'DM Mono', monospace;
-      --serif:    'DM Serif Display', serif;
-    }
+  :root {
+    --bg: #F7F5F0;
+    --surface: #FFFFFF;
+    --ink: #1A1916;
+    --ink-mid: #5C5A54;
+    --ink-light: #9A9890;
+    --accent: #2A4EAE;
+    --accent-light: #EEF2FB;
+    --rule: #E2DED5;
+    --tag-bg: #EFECE5;
+    --tag-text: #5C5A54;
+    --green: #1B6B45;
+    --green-bg: #E6F4ED;
+    --amber: #7A4D0A;
+    --amber-bg: #FDF0DC;
+    --font-display: 'DM Serif Display', serif;
+    --font-body: 'DM Sans', sans-serif;
+    --font-mono: 'DM Mono', monospace;
+  }
 
-    html, body {
-      height: 100%;
-      background: var(--paper);
-      color: var(--ink);
-      font-family: var(--mono);
-      font-size: 14px;
-      line-height: 1.6;
-      letter-spacing: 0.01em;
-    }
+  html { font-size: 15px; }
+  body {
+    background: var(--bg);
+    font-family: var(--font-body);
+    color: var(--ink);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    padding: 2.5rem 1rem 4rem;
+  }
 
-    /* ── Grid layout ── */
-    .page {
-      min-height: 100vh;
-      display: grid;
-      grid-template-rows: auto 1fr auto;
-    }
+  .page {
+    max-width: 860px;
+    margin: 0 auto;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    overflow: hidden;
+    animation: fadeUp 0.5s ease both;
+  }
 
-    /* ── Header ── */
-    header {
-      border-bottom: 1px solid var(--rule);
-      padding: 2rem 3rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      opacity: 0;
-      animation: fadeDown 0.6s ease forwards;
-    }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
 
-    header img {
-      height: 32px;
-      width: auto;
-    }
+  /* ── Header ── */
+  .header {
+    padding: 2.5rem 2.5rem 2rem;
+    border-bottom: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 1.5rem;
+    align-items: end;
+  }
 
-    .header-tag {
-      font-size: 11px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--muted);
-      border: 1px solid var(--rule);
-      padding: 0.35rem 0.8rem;
-    }
+  .header-name {
+    font-family: var(--font-display);
+    font-size: 2.6rem;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+    color: var(--ink);
+    margin-bottom: 0.35rem;
+  }
 
-    /* ── Main ── */
-    main {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      border-bottom: 1px solid var(--rule);
-    }
+  .header-role {
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
 
-    /* Left panel */
-    .panel-left {
-      padding: 5rem 3rem 5rem 3rem;
-      border-right: 1px solid var(--rule);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 2.5rem;
-      opacity: 0;
-      animation: fadeUp 0.7s ease 0.2s forwards;
-    }
+  .header-right {
+    text-align: right;
+  }
 
-    .eyebrow {
-      font-size: 11px;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--accent);
-    }
+  .contacts {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    font-size: 0.78rem;
+    color: var(--ink-mid);
+    font-family: var(--font-mono);
+  }
 
-    h1 {
-      font-family: var(--serif);
-      font-size: clamp(2.8rem, 4vw, 4.5rem);
-      line-height: 1.05;
-      font-weight: 400;
-    }
+  .contacts a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .contacts a:hover { text-decoration: underline; }
 
-    h1 em {
-      font-style: italic;
-      color: var(--accent);
-    }
+  /* ── Layout ── */
+  .body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 240px;
+  }
 
-    .description {
-      color: var(--muted);
-      font-size: 13px;
-      max-width: 38ch;
-      line-height: 1.75;
-    }
+  .main {
+    padding: 2rem 2.5rem;
+    border-right: 1px solid var(--rule);
+  }
 
-    /* Author card */
-    .author-card {
-      border-top: 1px solid var(--rule);
-      padding-top: 2rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.25rem;
-    }
+  .sidebar {
+    padding: 2rem 1.75rem;
+    background: var(--bg);
+  }
 
-    .author-label {
-      font-size: 10px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
+  /* ── Sections ── */
+  .section { margin-bottom: 2rem; }
+  .section:last-child { margin-bottom: 0; }
 
-    .author-name {
-      font-family: var(--serif);
-      font-size: 1.4rem;
-      font-weight: 400;
-    }
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-light);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+  }
 
-    .author-meta {
-      font-size: 11px;
-      color: var(--muted);
-      letter-spacing: 0.04em;
-    }
+  /* ── About ── */
+  .about {
+    font-size: 0.88rem;
+    color: var(--ink-mid);
+    line-height: 1.75;
+  }
 
-    /* Right panel */
-    .panel-right {
-      padding: 5rem 3rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-      opacity: 0;
-      animation: fadeUp 0.7s ease 0.35s forwards;
-    }
+  /* ── Jobs ── */
+  .job { margin-bottom: 1.5rem; }
+  .job:last-child { margin-bottom: 0; }
 
-    .panel-right h2 {
-      font-family: var(--serif);
-      font-size: 1rem;
-      font-weight: 400;
-      margin-bottom: 2rem;
-      color: var(--muted);
-      font-style: italic;
-    }
+  .job-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 2px;
+    flex-wrap: wrap;
+  }
 
-    /* Architecture tiers */
-    .tier {
-      display: grid;
-      grid-template-columns: 2.5rem 1fr;
-      gap: 1rem;
-      padding: 1.5rem 0;
-      border-top: 1px solid var(--rule);
-      align-items: start;
-      position: relative;
-      transition: background 0.2s;
-    }
+  .job-company {
+    font-weight: 500;
+    font-size: 0.95rem;
+  }
 
-    .tier:last-child {
-      border-bottom: 1px solid var(--rule);
-    }
+  .job-date {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--ink-light);
+    white-space: nowrap;
+  }
 
-    .tier-number {
-      font-family: var(--serif);
-      font-size: 2rem;
-      color: var(--rule);
-      line-height: 1;
-      font-style: italic;
-      transition: color 0.2s;
-    }
+  .job-role {
+    font-size: 0.78rem;
+    color: var(--ink-mid);
+    margin-bottom: 8px;
+  }
 
-    .tier:hover .tier-number {
-      color: var(--accent);
-    }
+  .job-role .badge {
+    display: inline-block;
+    padding: 1px 7px;
+    border-radius: 2px;
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    margin-right: 6px;
+  }
 
-    .tier-body {}
+  .badge-current { background: var(--green-bg); color: var(--green); }
+  .badge-intern  { background: var(--amber-bg); color: var(--amber); }
 
-    .tier-label {
-      font-size: 10px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 0.2rem;
-    }
+  ul.blist {
+    padding-left: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  ul.blist li {
+    font-size: 0.82rem;
+    color: var(--ink-mid);
+    line-height: 1.6;
+  }
 
-    .tier-title {
-      font-family: var(--serif);
-      font-size: 1.2rem;
-      font-weight: 400;
-      margin-bottom: 0.4rem;
-    }
+  /* ── Projects ── */
+  .project {
+    margin-bottom: 1rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--accent);
+    background: var(--accent-light);
+    border-radius: 0 2px 2px 0;
+  }
 
-    .tier-desc {
-      font-size: 12px;
-      color: var(--muted);
-      line-height: 1.6;
-    }
+  .project-title {
+    font-weight: 500;
+    font-size: 0.88rem;
+    margin-bottom: 3px;
+  }
 
-    .tier-tech {
-      display: inline-block;
-      margin-top: 0.6rem;
-      font-size: 10px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--accent);
-      border: 1px solid var(--accent);
-      padding: 0.2rem 0.5rem;
-      opacity: 0.7;
-    }
+  .project-stack {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
 
-    /* ── Footer ── */
-    footer {
-      padding: 1.5rem 3rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      opacity: 0;
-      animation: fadeUp 0.6s ease 0.5s forwards;
-    }
+  .project-desc {
+    font-size: 0.78rem;
+    color: var(--ink-mid);
+    line-height: 1.6;
+    margin-bottom: 6px;
+  }
 
-    .footer-left {
-      font-size: 11px;
-      color: var(--muted);
-      letter-spacing: 0.04em;
-    }
+  .project-link {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .project-link:hover { text-decoration: underline; }
 
-    .footer-right {
-      display: flex;
-      gap: 2rem;
-      font-size: 11px;
-      color: var(--muted);
-    }
+  /* ── Education ── */
+  .edu-school { font-weight: 500; font-size: 0.92rem; margin-bottom: 2px; }
+  .edu-degree { font-size: 0.82rem; color: var(--ink-mid); margin-bottom: 4px; }
+  .edu-detail { font-size: 0.78rem; color: var(--ink-light); line-height: 1.6; }
 
-    .badge {
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-    }
+  /* ── Sidebar: Skills ── */
+  .skill-group { margin-bottom: 1rem; }
+  .skill-group-label {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-light);
+    margin-bottom: 5px;
+  }
+  .tags { display: flex; flex-wrap: wrap; gap: 4px; }
+  .tag {
+    font-size: 0.72rem;
+    padding: 2px 7px;
+    border-radius: 2px;
+    background: var(--tag-bg);
+    color: var(--tag-text);
+    font-family: var(--font-mono);
+    border: 1px solid var(--rule);
+  }
 
-    .dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #2db44a;
-      animation: pulse 2s infinite;
-    }
+  /* ── Sidebar: Certifications ── */
+  .cert { margin-bottom: 0.9rem; }
+  .cert-name { font-size: 0.82rem; font-weight: 500; margin-bottom: 1px; }
+  .cert-meta {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--ink-light);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .cert-meta a { color: var(--accent); text-decoration: none; }
+  .cert-meta a:hover { text-decoration: underline; }
 
-    /* ── Animations ── */
-    @keyframes fadeDown {
-      from { opacity: 0; transform: translateY(-12px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
+  /* ── Sidebar: Languages ── */
+  .lang-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 7px;
+    font-size: 0.82rem;
+  }
+  .lang-pill {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    font-weight: 500;
+    padding: 2px 8px;
+    border-radius: 2px;
+  }
+  .l-native { background: #EEEDFE; color: #3C3489; }
+  .l-c1     { background: var(--green-bg); color: var(--green); }
+  .l-a2     { background: var(--tag-bg); color: var(--tag-text); }
 
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(16px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
+  /* ── Footer line ── */
+  .footer-bar {
+    background: var(--ink);
+    color: #9A9890;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    padding: 0.7rem 2.5rem;
+    display: flex;
+    justify-content: space-between;
+  }
 
-    @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50%       { opacity: 0.3; }
-    }
+  /* ── Responsive ── */
+  @media (max-width: 640px) {
+    .header { grid-template-columns: 1fr; }
+    .header-right { text-align: left; }
+    .contacts { align-items: flex-start; }
+    .body { grid-template-columns: 1fr; }
+    .main { border-right: none; border-bottom: 1px solid var(--rule); }
+    .header-name { font-size: 2rem; }
+  }
 
-    /* ── Responsive ── */
-    @media (max-width: 768px) {
-      header { padding: 1.5rem; }
-      main { grid-template-columns: 1fr; }
-      .panel-left { border-right: none; border-bottom: 1px solid var(--rule); padding: 3rem 1.5rem; }
-      .panel-right { padding: 3rem 1.5rem; }
-      footer { flex-direction: column; gap: 1rem; align-items: flex-start; padding: 1.5rem; }
-    }
-  </style>
+  @media print {
+    body { padding: 0; background: white; }
+    .page { border: none; box-shadow: none; }
+    .footer-bar { display: none; }
+  }
+</style>
 </head>
 <body>
-  <div class="page">
 
-    <header>
-      <img src="https://tjip.com/hubfs/TJIP%20logo.svg" alt="TJIP" />
-      <span class="header-tag">Infrastructure Challenge 2026</span>
-    </header>
+<div class="page">
 
-    <main>
-      <div class="panel-left">
-        <span class="eyebrow">Azure 3-Tier Architecture</span>
-        <h1>Built for the<br /><em>cloud,</em><br />designed to last.</h1>
-        <p class="description">
-          A production-ready three-tier infrastructure on Microsoft Azure,
-          defined entirely as code using Terraform. Hub-and-spoke networking,
-          managed services, and private connectivity — from presentation to data.
-        </p>
-        <div class="author-card">
-          <span class="author-label">Submitted by</span>
-          <span class="author-name">Jorge Moreno Ozores</span>
-          <span class="author-meta">TJIP Infrastructure Challenge &nbsp;/&nbsp; March 2026</span>
-        </div>
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-left">
+      <h1 class="header-name">Jorge Moreno<br>Ozores</h1>
+      <div class="header-role">Cloud &amp; DevOps Engineer · Cloud Security</div>
+    </div>
+    <div class="header-right">
+      <div class="contacts">
+        <span>Amsterdam, Netherlands</span>
+        <a href="mailto:jorgemorenozores@gmail.com">jorgemorenozores@gmail.com</a>
+        <span>(+34) 628 988 839</span>
+        <a href="https://github.com/jorgemorenooz" target="_blank">github.com/jorgemorenooz</a>
+        <a href="https://www.linkedin.com/in/jorgemorenoozores" target="_blank">linkedin.com/in/jorgemorenoozores</a>
       </div>
+    </div>
+  </header>
 
-      <div class="panel-right">
-        <h2>Architecture overview</h2>
+  <div class="body">
 
-        <div class="tier">
-          <span class="tier-number">I</span>
-          <div class="tier-body">
-            <div class="tier-label">Presentation Tier</div>
-            <div class="tier-title">App Service</div>
-            <div class="tier-desc">Linux web app with VNet integration routing outbound traffic through the spoke network. HTTPS enforced, NSG-protected.</div>
-            <span class="tier-tech">Azure App Service</span>
+    <!-- MAIN COLUMN -->
+    <main class="main">
+
+      <!-- About -->
+      <section class="section">
+        <div class="section-label">About</div>
+        <p class="about">Cloud &amp; DevOps Engineer with hands-on experience in AWS and Azure, CI/CD pipelines, containerized deployments, and infrastructure automation. Security-aware by design, combining practical exposure to cloud release workflows with a strong foundation in threat modeling and compliance frameworks (ISO 27001, NIST). Spanish EU citizen based in Amsterdam — BSN registered, no visa sponsorship required. Actively advancing Dutch (A2).</p>
+      </section>
+
+      <!-- Experience -->
+      <section class="section">
+        <div class="section-label">Experience</div>
+
+        <div class="job">
+          <div class="job-top">
+            <span class="job-company">VASS</span>
+            <span class="job-date">Oct 2024 – Present</span>
           </div>
+          <div class="job-role"><span class="badge badge-current">Current</span>Cloud Security Engineer · Alicante, Spain</div>
+          <ul class="blist">
+            <li>Translated business security strategies into technical requirements for AWS/Azure, incorporating threat modeling to shift security left in application design.</li>
+            <li>Streamlined ISO 27001/NIST compliance by automating gap analyses with scripts, reducing manual audit preparation time by ~40%.</li>
+            <li>Extended risk assessments to CI/CD pipelines — identified vulnerabilities in container images and third-party dependencies before production deployment.</li>
+            <li>Collaborated cross-functionally on vulnerability identification and mitigation strategies to enhance overall security posture.</li>
+          </ul>
         </div>
 
-        <div class="tier">
-          <span class="tier-number">II</span>
-          <div class="tier-body">
-            <div class="tier-label">Application Tier</div>
-            <div class="tier-title">Kubernetes Cluster</div>
-            <div class="tier-desc">AKS with Azure CNI, system-assigned managed identity, and pod IPs routable through the spoke VNet. Inbound locked to the web subnet only.</div>
-            <span class="tier-tech">Azure Kubernetes Service</span>
+        <div class="job">
+          <div class="job-top">
+            <span class="job-company">CEPOL</span>
+            <span class="job-date">Jun 2018 – Jul 2018</span>
           </div>
+          <div class="job-role"><span class="badge badge-intern">Internship</span>IT Intern · Budapest, Hungary</div>
+          <ul class="blist">
+            <li>Performed data analysis and reporting on learning activities; proposed efficiency enhancements.</li>
+            <li>Provided user support and authored technical documentation (user manuals, specifications).</li>
+            <li>Gained practical exposure to cybersecurity and network administration.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Projects -->
+      <section class="section">
+        <div class="section-label">Projects</div>
+
+        <div class="project">
+          <div class="project-title">Distributed Secure Drone Show</div>
+          <div class="project-stack">Python · Kafka · TLS · Flask</div>
+          <div class="project-desc">Distributed orchestration system coordinating autonomous "drone" clients over a Kafka message bus. Token-based auth with expiry, TLS-secured communications, encrypted messaging, heartbeat resilience and reconnect logic.</div>
+          <a class="project-link" href="https://github.com/jorgemorenooz/Kafka-distributed-secure-drone-show" target="_blank">↗ github.com/jorgemorenooz/Kafka-distributed-secure-drone-show</a>
         </div>
 
-        <div class="tier">
-          <span class="tier-number">III</span>
-          <div class="tier-body">
-            <div class="tier-label">Data Tier</div>
-            <div class="tier-title">SQL Database</div>
-            <div class="tier-desc">Azure SQL Server with a VNet rule allowing connections exclusively from the data subnet. Service endpoint enforced, local-redundant storage.</div>
-            <span class="tier-tech">Azure SQL</span>
-          </div>
+        <div class="project">
+          <div class="project-title">Secure Document Manager</div>
+          <div class="project-stack">Node/Express · HTTPS · JWT · AES/RSA · 2FA</div>
+          <div class="project-desc">File management system with 2FA email verification, AES/RSA encryption at rest and in transit, JWT-authenticated access and secure sharing. Includes an intentionally vulnerable mode for security testing and demonstrating control failures.</div>
+          <a class="project-link" href="https://github.com/jorgemorenooz/secure-doc-manager" target="_blank">↗ github.com/jorgemorenooz/secure-doc-manager</a>
         </div>
 
-      </div>
+        <div class="project">
+          <div class="project-title">AdaBoost on MNIST + Reference MLP</div>
+          <div class="project-stack">Python · scikit-learn · TensorFlow</div>
+          <div class="project-desc">Reproducible ML training pipeline comparing AdaBoost and MLP classifiers with fixed seeds across Python/NumPy/TensorFlow, multiclass options, and performance plots for deterministic baselines.</div>
+          <a class="project-link" href="https://github.com/jorgemorenooz/mnist-adaboost-mlp" target="_blank">↗ github.com/jorgemorenooz/mnist-adaboost-mlp</a>
+        </div>
+      </section>
+
+      <!-- Education -->
+      <section class="section">
+        <div class="section-label">Education</div>
+        <div class="job-top" style="margin-bottom:4px;">
+          <span class="job-company">Universidad de Alicante</span>
+          <span class="job-date">Sep 2020 – Jul 2024</span>
+        </div>
+        <div class="edu-degree">BSc Computer Engineering · Specialization: Information Technologies · EQF Level 6</div>
+        <div class="edu-detail">
+          Thesis: Learning outcomes analytics platform for youth sports academies <strong style="font-weight:500; color:var(--green);">Grade: 10/10</strong><br>
+          High Academic Performance Group (ARA honours programme)<br>
+          Erasmus Exchange — University of Westminster, London<br>
+          Relevant courses: Data Structures, OS, Databases, Distributed Systems, Networks, Software Engineering, AI/ML, Cloud Computing, Cybersecurity &amp; Cryptography
+        </div>
+      </section>
+
     </main>
 
-    <footer>
-      <span class="footer-left">Informaticalaan 5, 2628 ZD Delft &nbsp;/&nbsp; tjip.com</span>
-      <div class="footer-right">
-        <div class="badge">
-          <span class="dot"></span>
-          <span>Infrastructure live</span>
-        </div>
-        <span>Terraform / OpenTofu</span>
-        <span>North Europe</span>
-      </div>
-    </footer>
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
 
+      <!-- Skills -->
+      <section class="section">
+        <div class="section-label">Skills</div>
+
+        <div class="skill-group">
+          <div class="skill-group-label">Cloud</div>
+          <div class="tags"><span class="tag">AWS</span><span class="tag">Azure</span><span class="tag">Terraform</span><span class="tag">Ansible</span></div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-label">CI/CD</div>
+          <div class="tags"><span class="tag">GitHub Actions</span><span class="tag">Jenkins</span></div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-label">Containers</div>
+          <div class="tags"><span class="tag">Kubernetes</span><span class="tag">Docker</span></div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-label">Observability</div>
+          <div class="tags"><span class="tag">Prometheus</span><span class="tag">Grafana</span></div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-label">Security</div>
+          <div class="tags"><span class="tag">IAM</span><span class="tag">Secrets Mgmt</span><span class="tag">ISO 27001</span><span class="tag">NIS2</span><span class="tag">NIST</span><span class="tag">SAST/DAST</span></div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-label">Programming</div>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Bash</span><span class="tag">C++</span><span class="tag">C#</span><span class="tag">SQL</span><span class="tag">Java</span><span class="tag">PowerShell</span></div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-label">Networking &amp; OS</div>
+          <div class="tags"><span class="tag">Linux</span><span class="tag">Windows</span><span class="tag">DNS</span><span class="tag">TCP/IP</span><span class="tag">IDS/IPS</span><span class="tag">Firewalls</span></div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-label">Tools</div>
+          <div class="tags"><span class="tag">Git</span><span class="tag">Jira</span></div>
+        </div>
+      </section>
+
+      <!-- Certifications -->
+      <section class="section">
+        <div class="section-label">Certifications</div>
+
+        <div class="cert">
+          <div class="cert-name">Azure Fundamentals (AZ-900)</div>
+          <div class="cert-meta">Microsoft · Jun 2025 · <a href="https://learn.microsoft.com/api/credentials/share/en-us/JorgeMorenoOzores-6051/E8193A66DAC761AB?sharingId=DF80E955D31DD988" target="_blank">verify ↗</a></div>
+        </div>
+        <div class="cert">
+          <div class="cert-name">AWS Cloud Practitioner</div>
+          <div class="cert-meta">Amazon · Dec 2024 · <a href="https://www.credly.com/badges/f5dd4cac-cfea-46b4-a6e1-be3daa7ab165/public_url" target="_blank">verify ↗</a></div>
+        </div>
+        <div class="cert">
+          <div class="cert-name">CKA — Course completed</div>
+          <div class="cert-meta">Udemy · <a href="https://www.udemy.com/certificate/UC-fe3186ed-9a62-4803-8901-a271b29ac94e/" target="_blank">certificate ↗</a></div>
+        </div>
+        <div class="cert">
+          <div class="cert-name">Jenkins: CI/CD &amp; DevOps</div>
+          <div class="cert-meta">Udemy · <a href="https://udemy.com/certificate/UC-c3e14671-47c3-4b7f-a190-173cc135b627/" target="_blank">certificate ↗</a></div>
+        </div>
+      </section>
+
+      <!-- Languages -->
+      <section class="section">
+        <div class="section-label">Languages</div>
+        <div class="lang-item"><span>Spanish</span><span class="lang-pill l-native">Native</span></div>
+        <div class="lang-item"><span>English</span><span class="lang-pill l-c1">C1</span></div>
+        <div class="lang-item"><span>Dutch</span><span class="lang-pill l-a2">A2</span></div>
+      </section>
+
+    </aside>
   </div>
+
+  <!-- FOOTER -->
+  <div class="footer-bar">
+    <span>Jorge Moreno Ozores</span>
+    <span>Cloud &amp; DevOps · Cloud Security</span>
+    <span>Amsterdam, NL · Spanish EU citizen</span>
+  </div>
+
+</div>
 </body>
 </html>
