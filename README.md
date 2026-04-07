@@ -1,4 +1,4 @@
-# TJIP's Technical Challenge - Jorge Moreno Ozores
+# Azure 3-Tier Cloud Platform
 
 As explained in the mail received, I am building a Terraform project that defines the infrastructure for a 3-tier web application on Microsoft Azure, using a Hub-and-Spoke network topology with AKS as the application tier. A custom HTML frontend is deployed via ZIP deploy to App Service.
 
